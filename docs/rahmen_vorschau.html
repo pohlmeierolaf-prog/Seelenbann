@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0b0910;font-family:Georgia,serif;color:#ddd2c4}
+.row{padding:18px 30px 6px} h2{margin:0 0 6px;font-size:20px;color:#c8a070;font-weight:normal;letter-spacing:1px}
+</style></head><body>
+<!-- A: Eisen & Dornen -->
+<div class="row"><h2>A · Eisen &amp; Dornen</h2>
+<svg width="840" height="170" viewBox="0 0 840 170">
+<defs>
+ <linearGradient id="perg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1220"/><stop offset="1" stop-color="#0c0810"/></linearGradient>
+ <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6472"/><stop offset=".5" stop-color="#36313c"/><stop offset="1" stop-color="#1e1a22"/></linearGradient>
+ <g id="cornerA">
+  <path d="M0,0 C30,-4 52,8 50,30 C48,46 30,48 26,36 C22,26 34,22 38,30" fill="none" stroke="url(#iron)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M0,0 C-4,30 8,52 30,50 C46,48 48,30 36,26 C26,22 22,34 30,38" fill="none" stroke="url(#iron)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M4,4 L-14,-14 L2,-6 Z" fill="#4a4452"/>
+  <path d="M50,14 l12,-10 l-6,14z M14,50 l-10,12 l14,-6z" fill="#4a4452"/>
+  <circle cx="0" cy="0" r="7" fill="#2a2430" stroke="#6a6472" stroke-width="2"/><circle cx="0" cy="0" r="3" fill="#b02a35"/>
+ </g>
+</defs>
+<rect x="22" y="28" width="796" height="122" rx="4" fill="url(#perg)"/>
+<rect x="22" y="28" width="796" height="122" rx="4" fill="none" stroke="url(#iron)" stroke-width="7"/>
+<rect x="34" y="40" width="772" height="98" rx="2" fill="none" stroke="#8a1a25" stroke-width="2"/>
+<rect x="29" y="35" width="782" height="108" fill="none" stroke="#2a2430" stroke-width="1" stroke-dasharray="2 6"/>
+<g fill="#4a4452"><script>/*thorns*/</script>
+ <path d="M120,24 l6,-9 l6,9z M220,24 l6,-9 l6,9z M320,24 l6,-9 l6,9z M508,24 l6,-9 l6,9z M608,24 l6,-9 l6,9z M708,24 l6,-9 l6,9z"/>
+ <path d="M120,154 l6,9 l6,-9z M220,154 l6,9 l6,-9z M320,154 l6,9 l6,-9z M420,154 l6,9 l6,-9z M508,154 l6,9 l6,-9z M608,154 l6,9 l6,-9z M708,154 l6,9 l6,-9z"/>
+</g>
+<use href="#cornerA" transform="translate(26,32)"/>
+<use href="#cornerA" transform="translate(814,32) scale(-1,1)"/>
+<use href="#cornerA" transform="translate(26,146) scale(1,-1)"/>
+<use href="#cornerA" transform="translate(814,146) scale(-1,-1)"/>
+<!-- Siegel mit Hörnern -->
+<path d="M396,22 C384,10 380,-2 388,-6 C386,4 394,12 404,14 Z" fill="url(#iron)"/>
+<path d="M444,22 C456,10 460,-2 452,-6 C454,4 446,12 436,14 Z" fill="url(#iron)"/>
+<circle cx="420" cy="28" r="20" fill="#1a1220" stroke="url(#iron)" stroke-width="5"/>
+<circle cx="420" cy="28" r="13" fill="none" stroke="#b02a35" stroke-width="1.5"/>
+<circle cx="420" cy="28" r="11" fill="#b02a35" opacity=".18"/>
+<path d="M420,18 L420,38 M412,24 L428,24 M414,34 L420,28 L426,34" stroke="#e05050" stroke-width="2" fill="none"/>
+<text x="62" y="100" font-size="22" fill="#ddd2c4">Knochenwelpe setzt Knochenbiss ein!</text>
+</svg></div>
+
+<!-- B: Knochen -->
+<div class="row"><h2>B · Knochen</h2>
+<svg width="840" height="170" viewBox="0 0 840 170">
+<defs>
+ <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e0c8"/><stop offset="1" stop-color="#a89e84"/></linearGradient>
+ <g id="boneH"><rect x="0" y="-4" width="100" height="8" rx="3" fill="url(#bone)"/>
+  <circle cx="0" cy="-5" r="6" fill="url(#bone)"/><circle cx="0" cy="5" r="6" fill="url(#bone)"/>
+  <circle cx="100" cy="-5" r="6" fill="url(#bone)"/><circle cx="100" cy="5" r="6" fill="url(#bone)"/></g>
+ <g id="cross"><use href="#boneH" transform="rotate(45) translate(-30,0) scale(.6)"/><use href="#boneH" transform="rotate(-45) translate(-30,0) scale(.6)"/></g>
+</defs>
+<rect x="22" y="28" width="796" height="122" rx="6" fill="url(#perg)"/>
+<rect x="34" y="40" width="772" height="98" rx="2" fill="none" stroke="#6a1a22" stroke-width="2"/>
+<g opacity=".95">
+ <use href="#boneH" transform="translate(70,28) scale(2.8,1)"/><use href="#boneH" transform="translate(490,28) scale(2.8,1)"/>
+ <use href="#boneH" transform="translate(70,150) scale(7,1)"/>
+ <use href="#boneH" transform="translate(22,66) rotate(90) scale(.5,1)"/><use href="#boneH" transform="translate(818,66) rotate(90) scale(.5,1)"/>
+</g>
+<use href="#cross" transform="translate(30,34)"/><use href="#cross" transform="translate(810,34)"/>
+<use href="#cross" transform="translate(30,144)"/><use href="#cross" transform="translate(810,144)"/>
+<!-- Schädel -->
+<g transform="translate(420,24)">
+ <ellipse cx="0" cy="0" rx="22" ry="20" fill="url(#bone)"/>
+ <rect x="-12" y="12" width="24" height="12" rx="3" fill="url(#bone)"/>
+ <ellipse cx="-8" cy="2" rx="6" ry="7" fill="#1a0a10"/><ellipse cx="8" cy="2" rx="6" ry="7" fill="#1a0a10"/>
+ <circle cx="-8" cy="3" r="2" fill="#e04040"/><circle cx="8" cy="3" r="2" fill="#e04040"/>
+ <path d="M0,10 l-3,6 h6z" fill="#1a0a10"/>
+ <path d="M-8,18 v6 M-3,18 v6 M3,18 v6 M8,18 v6" stroke="#5a5040" stroke-width="1.5"/>
+</g>
+<text x="62" y="100" font-size="22" fill="#ddd2c4">Knochenwelpe setzt Knochenbiss ein!</text>
+</svg></div>
+
+<!-- C: Kathedrale -->
+<div class="row"><h2>C · Kathedrale</h2>
+<svg width="840" height="170" viewBox="0 0 840 170">
+<defs>
+ <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5462"/><stop offset="1" stop-color="#2a2630"/></linearGradient>
+ <g id="arch"><path d="M0,0 L0,-8 Q0,-22 10,-28 Q20,-22 20,-8 L20,0" fill="none" stroke="url(#stone)" stroke-width="3"/>
+  <path d="M4,-2 L4,-8 Q4,-18 10,-22 Q16,-18 16,-8 L16,-2 Z" fill="#3a1030" opacity=".8"/></g>
+ <g id="spire"><rect x="-7" y="-30" width="14" height="150" fill="url(#stone)"/><path d="M-9,-30 L0,-56 L9,-30 Z" fill="url(#stone)"/>
+  <path d="M-3,-44 l-6,-4 M3,-44 l6,-4" stroke="#5a5462" stroke-width="2"/><circle cx="0" cy="-58" r="3" fill="#b02a35"/></g>
+</defs>
+<rect x="22" y="28" width="796" height="122" rx="2" fill="url(#perg)"/>
+<rect x="22" y="28" width="796" height="122" fill="none" stroke="url(#stone)" stroke-width="6"/>
+<rect x="33" y="39" width="774" height="100" fill="none" stroke="#7a2a50" stroke-width="2"/>
+<g id="arches"></g>
+<script>
+const g=document.getElementById('arches');
+for(let x=60;x<780;x+=26){ if(x>370&&x<450) continue;
+ const u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#arch'); u.setAttribute('transform',`translate(${x},29)`); g.appendChild(u);}
+</script>
+<use href="#spire" transform="translate(24,30)"/><use href="#spire" transform="translate(816,30)"/>
+<!-- Rosette -->
+<g transform="translate(420,26)">
+ <circle r="24" fill="#1a1220" stroke="url(#stone)" stroke-width="5"/>
+ <g fill="#8a2040" opacity=".85">
+  <ellipse rx="4" ry="9" transform="rotate(0) translate(0,-10)"/><ellipse rx="4" ry="9" transform="rotate(45) translate(0,-10)"/>
+  <ellipse rx="4" ry="9" transform="rotate(90) translate(0,-10)"/><ellipse rx="4" ry="9" transform="rotate(135) translate(0,-10)"/>
+  <ellipse rx="4" ry="9" transform="rotate(180) translate(0,-10)"/><ellipse rx="4" ry="9" transform="rotate(225) translate(0,-10)"/>
+  <ellipse rx="4" ry="9" transform="rotate(270) translate(0,-10)"/><ellipse rx="4" ry="9" transform="rotate(315) translate(0,-10)"/>
+ </g>
+ <circle r="5" fill="#6040a0"/><circle r="19" fill="none" stroke="#5a5462" stroke-width="1.5"/>
+</g>
+<text x="62" y="100" font-size="22" fill="#ddd2c4">Knochenwelpe setzt Knochenbiss ein!</text>
+</svg></div>
+</body></html>
