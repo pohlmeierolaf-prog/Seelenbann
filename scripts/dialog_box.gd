@@ -9,6 +9,12 @@ var _pages: Array = []
 var _index := 0
 var _label: Label
 var _tween: Tween
+var _panel: Control
+
+
+func _process(_d: float) -> void:
+	if visible and _panel:
+		_panel.queue_redraw()
 
 
 func _ready() -> void:
@@ -22,19 +28,18 @@ func _ready() -> void:
 	panel.anchor_bottom = 1.0
 	panel.offset_left = 104 if touch else 8
 	panel.offset_right = -104 if touch else -8
-	panel.offset_top = -58
-	panel.offset_bottom = -6
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.03, 0.07, 0.94)
-	style.border_color = Color("7a2a35")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(3)
-	style.content_margin_left = 8
-	style.content_margin_right = 8
-	style.content_margin_top = 5
-	style.content_margin_bottom = 5
+	panel.offset_top = -60
+	panel.offset_bottom = -7
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var style := StyleBoxEmpty.new()
+	style.content_margin_left = 14
+	style.content_margin_right = 14
+	style.content_margin_top = 10
+	style.content_margin_bottom = 8
 	panel.add_theme_stylebox_override("panel", style)
 	add_child(panel)
+	panel.draw.connect(func(): UiFrame.draw(panel, Rect2(Vector2.ZERO, panel.size), true, Time.get_ticks_msec() / 1000.0))
+	_panel = panel
 	_label = Label.new()
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.add_theme_font_size_override("font_size", 11)

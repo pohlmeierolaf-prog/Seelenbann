@@ -43,6 +43,7 @@ class FxView extends Node2D:
 
 var stage: Control
 var fx: FxView
+var _t := 0.0
 var _say_token := 0
 var mine: Dictionary
 var foe: Dictionary
@@ -94,14 +95,15 @@ func _layout() -> void:
 	view_foe.scale = Vector2(-2.6, 2.6)
 	view_mine.position = Vector2(s.x * 0.25, 116)
 	view_mine.scale = Vector2(3.2, 3.2)
-	msg_label.position = Vector2(14, s.y - 54)
-	msg_label.size = Vector2(s.x - 28, 44)
-	menu.position = Vector2(s.x - 196, s.y - 54)
+	msg_label.position = Vector2(18, s.y - 50)
+	msg_label.size = Vector2(s.x - 36, 40)
+	menu.position = Vector2(s.x - 200, s.y - 50)
 	stage.queue_redraw()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if visible:
+		_t += delta
 		stage.queue_redraw()
 
 
@@ -122,20 +124,10 @@ func _input(event: InputEvent) -> void:
 
 func _draw_stage() -> void:
 	var s := stage.size
-	stage.draw_rect(Rect2(Vector2.ZERO, s), Color("0b0910"))
-	for i in 6:
-		stage.draw_rect(Rect2(0, 40 + i * 14, s.x, 14), Color(0.25, 0.2, 0.35, 0.03 * (6 - i)))
-	_ellipse(Vector2(s.x * 0.68, 87), 46, 9, Color("1e1a26"))
-	_ellipse(Vector2(s.x * 0.25, 148), 60, 11, Color("1e1a26"))
-	# Mondsichel
-	stage.draw_circle(Vector2(s.x * 0.47, 22), 8, Color("d8d0c0"))
-	stage.draw_circle(Vector2(s.x * 0.47 + 3, 20), 7, Color("0b0910"))
+	BattleBg.draw(stage, s, _t, view_foe.position, view_mine.position)
 	_info_box(Rect2(10, 10, 158, 34), foe, "foe", false)
 	_info_box(Rect2(s.x - 170, 106, 160, 42), mine, "mine", true)
-	# Textleiste
-	var panel := Rect2(6, s.y - 60, s.x - 12, 54)
-	stage.draw_rect(panel, Color(0.05, 0.03, 0.07, 0.95))
-	stage.draw_rect(panel, Color("7a2a35"), false, 2.0)
+	UiFrame.draw(stage, Rect2(6, s.y - 58, s.x - 12, 52), true, _t)
 
 
 func _ellipse(c: Vector2, rx: float, ry: float, col: Color) -> void:
@@ -148,17 +140,18 @@ func _info_box(r: Rect2, mon: Dictionary, key: String, numbers: bool) -> void:
 	if mon.is_empty():
 		return
 	var font := ThemeDB.fallback_font
-	stage.draw_rect(r, Color(0.06, 0.04, 0.08, 0.9))
-	stage.draw_rect(r, Color("4a3a55"), false, 1.0)
-	stage.draw_string(font, r.position + Vector2(6, 13), Dex.name_of(mon), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("e8dccb"))
+	UiFrame.draw(stage, r, false)
+	stage.draw_string(font, r.position + Vector2(8, 13), Dex.name_of(mon), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("e8dccb"))
 	stage.draw_string(font, r.position + Vector2(r.size.x - 34, 13), "Lv %d" % mon["level"], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("b0a4b8"))
 	var el := Dex.element_of(mon)
-	stage.draw_string(font, r.position + Vector2(6, 24), el, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Dex.COLORS[el])
+	stage.draw_string(font, r.position + Vector2(8, 24), el, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Dex.COLORS[el])
 	var ratio := clampf(shown_hp[key] / float(mon["max_hp"]), 0.0, 1.0)
-	var bar := Rect2(r.position + Vector2(60, 19), Vector2(r.size.x - 68, 5))
+	var bar := Rect2(r.position + Vector2(60, 19), Vector2(r.size.x - 70, 5))
+	stage.draw_rect(bar.grow(1), Color("0a070c"))
 	stage.draw_rect(bar, Color("1a1418"))
 	var col := Color("5aa04a") if ratio > 0.5 else (Color("d0a030") if ratio > 0.2 else Color("d03030"))
 	stage.draw_rect(Rect2(bar.position, Vector2(bar.size.x * ratio, bar.size.y)), col)
+	stage.draw_rect(Rect2(bar.position, Vector2(bar.size.x * ratio, 1.5)), col.lightened(0.35))
 	if numbers:
 		stage.draw_string(font, r.position + Vector2(r.size.x - 58, 36), "%d / %d" % [roundi(shown_hp[key]), mon["max_hp"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("c8bcc8"))
 
@@ -203,7 +196,7 @@ func _say(text: String, auto := 0.0) -> void:
 
 func _show_text(text: String) -> void:
 	menu.visible = false
-	msg_label.size.x = stage.size.x - 28
+	msg_label.size.x = stage.size.x - 36
 	msg_label.text = text
 
 
@@ -216,11 +209,11 @@ func _button(text: String, value: String, col := Color("ddd2c4")) -> void:
 	b.add_theme_color_override("font_focus_color", col.lightened(0.3))
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color("1c1424") if state == "normal" else Color("3a1c28")
-		sb.border_color = Color("7a2a35") if state in ["focus", "hover"] else Color("3a2e44")
-		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(2)
+		sb.bg_color = Color("1a1222") if state == "normal" else Color("33141f")
 		b.add_theme_stylebox_override(state, sb)
+	b.draw.connect(func(): UiFrame.button(b, Rect2(Vector2.ZERO, b.size), b.has_focus() or b.is_hovered()))
+	b.focus_entered.connect(b.queue_redraw)
+	b.focus_exited.connect(b.queue_redraw)
 	b.pressed.connect(func(): _choice = value; _chosen.emit())
 	menu.add_child(b)
 
@@ -229,7 +222,7 @@ func _open_menu(prompt: String) -> void:
 	for c in menu.get_children():
 		c.queue_free()
 	msg_label.text = prompt
-	msg_label.size.x = stage.size.x - 220
+	msg_label.size.x = stage.size.x - 226
 	menu.visible = true
 
 

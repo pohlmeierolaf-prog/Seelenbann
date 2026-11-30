@@ -15,9 +15,8 @@ var _buttons := {} # Touch-Index -> Aktion
 ## Erkennt Touch-Geräte – im Browser über JavaScript, da Godots Erkennung dort nicht immer greift.
 static func is_touch_device() -> bool:
 	if OS.has_feature("web"):
-		var r = JavaScriptBridge.eval("(navigator.maxTouchPoints > 0) || ('ontouchstart' in window)", true)
-		if r:
-			return true
+		var r = JavaScriptBridge.eval("window.matchMedia('(pointer: coarse)').matches", true)
+		return bool(r)
 	return OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 
 

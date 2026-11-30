@@ -54,6 +54,7 @@ const MAPS := {
 	"friedhof": {
 		"name": "Friedhof der Vergessenen",
 		"encounters": true,
+		"fog": true,
 		"rows": [
 			"################################",
 			"#TT#####......CC......#####TTTT#",

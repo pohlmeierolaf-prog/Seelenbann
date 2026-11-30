@@ -42,6 +42,9 @@ func _ready() -> void:
 	player.frozen = true
 	player.moved.connect(_on_player_moved)
 	add_child(player)
+	var wfx := WorldFx.new()
+	wfx.world = world
+	add_child(wfx)
 	camera = Camera2D.new()
 	camera.position = Vector2(8, 8)
 	player.add_child(camera)
@@ -177,6 +180,9 @@ func _start_game() -> void:
 	await tw.finished
 	title.visible = false
 	_show_banner()
+	if OS.has_feature("web") and str(JavaScriptBridge.eval("location.hash")) == "#zoo":
+		_show_zoo()
+		return
 	if OS.has_feature("web") and str(JavaScriptBridge.eval("location.hash")) == "#kampf":
 		map_id = "friedhof"
 		_start_battle()
@@ -272,3 +278,20 @@ func _warp(w: Dictionary) -> void:
 	player.frozen = false
 	busy = false
 	_show_banner()
+
+
+## Test-Galerie aller Kreaturen (index.html#zoo)
+func _show_zoo() -> void:
+	var layer := _layer(40)
+	var bg := ColorRect.new()
+	bg.color = Color("15111c")
+	bg.size = get_viewport().get_visible_rect().size
+	layer.add_child(bg)
+	var i := 0
+	for sp in Dex.SPECIES:
+		var v := Battle.CreatureView.new()
+		v.species = sp
+		v.position = Vector2(50 + (i % 4) * 95, 50 + (i / 4) * 100)
+		v.scale = Vector2(2.4, 2.4)
+		layer.add_child(v)
+		i += 1
